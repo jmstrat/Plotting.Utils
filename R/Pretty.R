@@ -123,11 +123,6 @@ pretty_axes <- function(xlim=c(0, 1), ylim=c(0, 1), y2lim=NA, axes=c(1, 2),
   # Draw the bounding box
   if (drawBox) box(lwd=lwd)
 
-  if (is.null(labline)) {
-    labline <- c(1.7, 1.3, 1.6, 1.6)
-    labline[!c(1, 2, 3, 4) %in% axes] <- labline[!c(1, 2, 3, 4) %in% axes] - 1.2
-  }
-
   div <- expand_plot_args(div)
   frac <- expand_plot_args(frac)
   forcedInterval <- expand_plot_args(forcedInterval)

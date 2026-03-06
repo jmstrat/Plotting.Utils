@@ -1,7 +1,7 @@
 draw_axis <- function(min, max,
                       axisSide,
                       frac, div, flexible,
-                      line=line, las=NULL,
+                      line=NULL, las=NULL,
                       scale=c(1, 0),
                       lab=NULL, labline=NULL, labcex=cex, centreTitlesToLabels=F,
                       lowerTickLimit=NA, lowerLabelLimit=NA,
@@ -58,6 +58,18 @@ draw_axis <- function(min, max,
   }
 
   if (!is.null(lab)) {
+    if (is.null(labline)) {
+      if (axisSide %in% c(2, 4)) {
+        max_label_width <- max(strwidth(format(ticksat), units="inches", cex = labcex))
+        max_label_width_lines <- grconvertX(max_label_width, from="inches", to="lines")
+        labline <- max_label_width_lines + 0.3 + line + par("mgp")[2]
+      } else {
+        max_label_height <- max(strheight(format(ticksat),  units="inches", cex = labcex))
+        max_label_height_lines <- grconvertY(max_label_height, from="inches", to="lines")
+        labline <- max_label_height_lines + 0.3 + line + par("mgp")[2]
+      }
+    }
+
     if (centreTitlesToLabels) {
       displayedTicks <- Minorticksat
       displayedTicks <- displayedTicks[displayedTicks > min & displayedTicks < max] * scale[[1]] + scale[[2]]
@@ -75,5 +87,8 @@ draw_axis <- function(min, max,
 
 
 draw_axis_label <- function(side, label, line, cex, at=NA, ...) {
+  if (is.null(line)) {
+    line <- 0.5
+  }
   mtext(side=side, as.expression(label), line=line, cex=cex, at=at, ...)
 }
