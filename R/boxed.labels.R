@@ -25,7 +25,7 @@ boxed.labels <- function(x, y=NA, labels, border=TRUE, xpad=1.2, ypad=1.2,
                          srt=0, cex=1, adj=0.5, xlog=FALSE, ylog=FALSE, ...) {
   oldpars <- par(c("cex", "xpd"))
   par(cex=cex, xpd=TRUE)
-  if (is.na(y) && is.list(x)) {
+  if (length(y) == 1 && is.na(y) && is.list(x)) {
     y <- unlist(x[[2]])
     x <- unlist(x[[1]])
   }
