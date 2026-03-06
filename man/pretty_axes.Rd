@@ -29,6 +29,8 @@ pretty_axes(
   ticksOut = c(T, T, T),
   tcl = 0.4,
   centreTitlesToLabels = c(F, F, F),
+  lwd = par("lwd"),
+  log = "",
   ...
 )
 }
@@ -60,6 +62,8 @@ pretty_axes(
 \item{ticksOut}{Ticks point outwards?}
 
 \item{centreTitlesToLabels}{Centre the axis title relative to the labels rather than the axis?}
+
+\item{log}{Treat the axis as logarithmic}
 
 \item{...}{Additional parameters are passed to the underlying function calls}
 }

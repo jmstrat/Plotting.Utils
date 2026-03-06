@@ -9,6 +9,7 @@ pretty_ticks(
   max,
   frac = FALSE,
   div = 1,
+  log = FALSE,
   flexible = TRUE,
   forcedInterval = NA
 )
@@ -19,6 +20,8 @@ pretty_ticks(
 \item{frac}{Allow fractional intervals?}
 
 \item{div}{Divide the calculated interval by this number (to generate minor ticks)}
+
+\item{log}{Treat the axis as logarithmic}
 
 \item{flexible}{Allow min and max to be adjusted for prettier results?}
 }

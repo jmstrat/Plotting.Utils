@@ -28,16 +28,17 @@ dyxlim <- function(dygraph, xlim) {
 #' @param digits Number of decimal places in legend (only relevant if ticks==TRUE)
 #'
 #' @export
-dyAxis.jms <- function(graph, name, label, valueRange, ticks=TRUE, digits=2) {
+dyAxis.jms <- function(graph, name, label, valueRange, ticks=TRUE, digits=2, logscale=FALSE) {
   graph <- if (ticks) {
     dygraphs::dyAxis(graph, name,
-      label=label, valueRange=valueRange, drawGrid=FALSE, axisLineWidth=1, independentTicks=TRUE,
+      label=label, valueRange=valueRange, drawGrid=FALSE, axisLineWidth=1,
+      independentTicks=TRUE, logscale=logscale,
       valueFormatter=paste0("function(d) {return parseFloat(Math.round(d * 100) / 100).toFixed(", digits, ")}")
     )
   } else {
     dygraphs::dyAxis(graph, name,
       label=label, valueRange=valueRange, drawGrid=FALSE, axisLineWidth=1,
-      axisLabelWidth=20, ticker="function(x) {return[]}",
+      logscale=logscale, axisLabelWidth=20, ticker="function(x) {return[]}",
       valueFormatter='function(x) {return("")}'
     )
   }

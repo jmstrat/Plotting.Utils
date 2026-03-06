@@ -4,7 +4,15 @@
 \alias{dyAxis.jms}
 \title{Default axis for a \code{\link[dygraphs]{dygraph}}}
 \usage{
-dyAxis.jms(graph, name, label, valueRange, ticks = TRUE, digits = 2)
+dyAxis.jms(
+  graph,
+  name,
+  label,
+  valueRange,
+  ticks = TRUE,
+  digits = 2,
+  logscale = FALSE
+)
 }
 \arguments{
 \item{name}{Axis name ('x', 'y', or 'y2')}
@@ -20,6 +28,12 @@ lower bound).}
 \item{ticks}{Show ticks?}
 
 \item{digits}{Number of decimal places in legend (only relevant if ticks==TRUE)}
+
+\item{logscale}{When set for the y-axis or x-axis, the graph shows that axis
+in log scale. Any values less than or equal to zero are not displayed.
+Showing log scale with ranges that go below zero will result in an
+unviewable graph. Not compatible with showZero. connectSeparatedPoints is
+ignored. This is ignored for date-based x-axes.}
 }
 \description{
 Default axis for a \code{\link[dygraphs]{dygraph}}

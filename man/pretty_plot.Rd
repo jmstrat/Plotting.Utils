@@ -4,7 +4,7 @@
 \alias{pretty_plot}
 \title{Makes a new plot with pretty axes}
 \usage{
-pretty_plot(xlim, ylim, y2lim = NA, ...)
+pretty_plot(xlim, ylim, y2lim = NA, log = "", ...)
 }
 \arguments{
 \item{...}{
@@ -23,6 +23,7 @@ pretty_plot(xlim, ylim, y2lim = NA, ...)
     \item{\code{ticksOut}}{Ticks point outwards?}
     \item{\code{centreTitlesToLabels}}{Centre the axis title relative to the labels rather than the axis?}
     \item{\code{frac}}{Allow fractional intervals?}
+    \item{\code{log}}{Treat the axis as logarithmic}
     \item{\code{flexible}}{Allow min and max to be adjusted for prettier results?}
   }}
 }

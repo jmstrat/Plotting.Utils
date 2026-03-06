@@ -2,15 +2,15 @@
 % Please edit documentation in R/Pretty.R
 \name{tick_interval}
 \alias{tick_interval}
-\title{Calculates a tick inteval to make pretty plots}
+\title{Calculates a tick interval to make pretty plots for a linear plot}
 \usage{
 tick_interval(range, frac = FALSE)
 }
 \arguments{
-\item{range}{The axis range}
+\item{range}{The axis range (max - min)}
 
 \item{frac}{Allow fractional intervals?}
 }
 \description{
-Calculates a tick inteval to make pretty plots
+Calculates a tick interval to make pretty plots for a linear plot
 }

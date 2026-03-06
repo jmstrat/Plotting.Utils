@@ -16,12 +16,12 @@ pretty_plot <- function(xlim, ylim, y2lim=NA, log="", ...) {
   new_plot(xlim, ylim, log=log)
   if (xlim[[2]] < xlim[[1]]) xlim <- rev(xlim)
   if (ylim[[2]] < ylim[[1]]) ylim <- rev(ylim)
-  pretty_axes(xlim=xlim, ylim=ylim, y2lim=y2lim, ...)
+  pretty_axes(xlim=xlim, ylim=ylim, y2lim=y2lim, log=log, ...)
 }
 
 
-#' Calculates a tick inteval to make pretty plots
-#' @param range The axis range
+#' Calculates a tick interval to make pretty plots for a linear plot
+#' @param range The axis range (max - min)
 #' @param frac Allow fractional intervals?
 #' @export
 tick_interval <- function(range, frac=FALSE) {
@@ -39,9 +39,10 @@ tick_interval <- function(range, frac=FALSE) {
 #' @param min,max The minimum / maximum axis limits
 #' @param div Divide the calculated interval by this number (to generate minor ticks)
 #' @param frac Allow fractional intervals?
+#' @param log Treat the axis as logarithmic
 #' @param flexible Allow min and max to be adjusted for prettier results?
 #' @export
-pretty_ticks <- function(min, max, frac=FALSE, div=1, flexible=TRUE, forcedInterval=NA) {
+pretty_ticks <- function(min, max, frac=FALSE, div=1, log=FALSE, flexible=TRUE, forcedInterval=NA) {
   if (min == max || !is.finite(min) || !is.finite(max)) {
     return()
   }
@@ -53,11 +54,28 @@ pretty_ticks <- function(min, max, frac=FALSE, div=1, flexible=TRUE, forcedInter
   }
 
   if (is.na(forcedInterval)) {
-    tickInterval <- tick_interval(max - min, frac=frac) / div
+    if (log) {
+      if (min <= 0) {
+        stop("Logarithmic axes require positive limits")
+      }
+
+      e_min <- floor(log10(min))
+      e_max <- ceiling(log10(max))
+      ticks <- 10^(e_min:e_max)
+
+      if (div > 1) {
+        factors <- seq(1, 10, length.out = div + 1)[-1]
+        minor_ticks <- as.vector(outer(ticks, factors))
+        ticks <- sort(unique(c(ticks, minor_ticks)))
+      }
+
+      return(ticks[ticks >= min & ticks <= max])
+    } else {
+      tickInterval <- tick_interval(max - min, frac=frac) / div
+    }
   } else {
     tickInterval <- forcedInterval / div
   }
-
 
   if (flexible) {
     min <- floor(min / tickInterval) * tickInterval
@@ -100,7 +118,8 @@ pretty_axes <- function(xlim=c(0, 1), ylim=c(0, 1), y2lim=NA, axes=c(1, 2),
                         upperTickLimit=c(NA, NA, NA), upperLabelLimit=c(NA, NA, NA),
                         forcedInterval=NA, forcePrint=FALSE, ticklabels=c(T, T, T),
                         cex=par("cex"), ticksOut=c(T, T, T), tcl=0.4,
-                        centreTitlesToLabels=c(F, F, F), lwd=par('lwd'), ...) {
+                        centreTitlesToLabels=c(F, F, F), lwd=par('lwd'),
+                        log="", ...) {
   # Draw the bounding box
   if (drawBox) box(lwd=lwd)
 
@@ -127,20 +146,27 @@ pretty_axes <- function(xlim=c(0, 1), ylim=c(0, 1), y2lim=NA, axes=c(1, 2),
 
   if (!is.null(y2lim) && !any(is.na(y2lim))) plot_options$y2scale <- rescale(ylim, y2lim)
 
+  xlog <- grepl("x", log, fixed = TRUE)
+  ylog <- grepl("y", log, fixed = TRUE)
+  isLog <- FALSE
+
   for (a in axes) {
     scale <- c(1, 0)
     if (a %in% c(1, 3)) {
       lim <- xlim
       lab <- xlab
       las <- 0
+      isLog <- xlog
     } else if (a == 2) {
       lim <- ylim
       lab <- ylab
       las <- 1
+      isLog <- ylog
     } else if (a == 4) {
       lim <- y2lim
       lab <- y2lab
       las <- 1
+      isLog <- ylog
       scale <- plot_options$y2scale
     } else {
       stop("Unknown axis ", a)
@@ -152,7 +178,7 @@ pretty_axes <- function(xlim=c(0, 1), ylim=c(0, 1), y2lim=NA, axes=c(1, 2),
       lowerTickLimit=lowerTickLimit[[a]], lowerLabelLimit=lowerLabelLimit[[a]],
       upperTickLimit=upperTickLimit[[a]], upperLabelLimit=upperLabelLimit[[a]],
       line=line[[a]], forcedInterval=forcedInterval[[a]], ticklabels=ticklabels[[a]],
-      tcl=tcl, ticksOut=ticksOut[[a]], forcePrint=forcePrint[[a]], lwd=lwd, ...
+      tcl=tcl, ticksOut=ticksOut[[a]], forcePrint=forcePrint[[a]], lwd=lwd, log=isLog, ...
     )
   }
 
