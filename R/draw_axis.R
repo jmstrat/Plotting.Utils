@@ -59,15 +59,33 @@ draw_axis <- function(min, max,
 
   if (!is.null(lab)) {
     if (is.null(labline)) {
-      if (axisSide %in% c(2, 4)) {
-        max_label_width <- max(strwidth(format(ticksat), units="inches", cex = labcex))
-        max_label_width_lines <- grconvertX(max_label_width, from="inches", to="lines")
-        labline <- max_label_width_lines + 0.3 + line + par("mgp")[2]
-      } else {
-        max_label_height <- max(strheight(format(ticksat),  units="inches", cex = labcex))
-        max_label_height_lines <- grconvertY(max_label_height, from="inches", to="lines")
-        labline <- max_label_height_lines + 0.3 + line + par("mgp")[2]
-      }
+
+      margin <- 0.1
+
+      labels <- ticksat
+      labels <- labels[labels >= min & labels <= max]
+      labels <- as.character(labels)
+
+      label_width  <- max(strwidth(labels,  units="inches", cex=par("cex.axis"), font=par("font.axis")))
+      label_height <- max(strheight(labels, units="inches", cex=par("cex.axis"), font=par("font.axis")))
+
+      line_inch <- par("cin")[2] * par("cex")
+
+      label_width_lines  <- label_width / line_inch
+      label_height_lines <- label_height / line_inch
+
+      axislas <- ifelse(is.null(las), par("las"), las)
+
+      label_extent_lines <-
+        switch(as.character(axislas),
+               "0" = if (axisSide %in% c(1,3)) label_height_lines else label_width_lines,
+               "1" = label_width_lines,
+               "2" = if (axisSide %in% c(1,3)) label_width_lines else label_height_lines,
+               "3" = label_height_lines
+        )
+
+      tick_outer <- line + par("mgp")[2] + label_extent_lines
+      labline <- tick_outer + margin + 0.5 * labcex * par("cex")
     }
 
     if (centreTitlesToLabels) {
