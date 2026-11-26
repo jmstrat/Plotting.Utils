@@ -52,6 +52,7 @@ annotate.box <- function(x1, x2, col, label,
                          alpha = 0.70,
                          border_col = NULL,
                          lwd = 1,
+                         lwd.border = 2,
                          r_frac = 0.45) {
   draw_band <- function(...) {
     usr <- par("usr")
@@ -117,7 +118,7 @@ annotate.box <- function(x1, x2, col, label,
       r_frac = r_frac,
       col = "white",
       border = col_w_alpha,
-      lwd = lwd
+      lwd = lwd.border
     )
 
     text(x_pos, y_pos, labels = label, adj = c(0.5, 1), cex = cex)
